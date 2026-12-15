@@ -1,3 +1,4 @@
+import errno
 import gzip
 import io
 import json
@@ -6,7 +7,8 @@ import unittest
 from datetime import datetime, timezone
 from hashlib import md5, sha256
 from pathlib import Path
-from unittest.mock import patch
+from unittest.mock import Mock, patch
+from urllib.error import HTTPError, URLError
 from zipfile import ZipFile
 
 import bundle
@@ -35,6 +37,27 @@ class DownloadTests(unittest.TestCase):
             download.transfer("url", self.path, len(self.data), self.checksum)
         self.assertEqual(self.path.read_bytes(), self.data)
         return get.call_args_list
+
+    @patch("download.time.sleep")
+    def test_unreachable_runner_requests_fresh_attempt(self, sleep):
+        for code in (errno.ENETUNREACH, errno.EHOSTUNREACH):
+            with self.subTest(code=code):
+                request = Mock(side_effect=URLError(OSError(code, "unreachable")))
+                with self.assertRaises(download.NetworkUnavailable):
+                    download.retry(request)
+                self.assertEqual(request.call_count, 2)
+
+    @patch("download.time.sleep")
+    def test_temporary_network_outage_can_recover_locally(self, sleep):
+        request = Mock(side_effect=[URLError(OSError(errno.ENETUNREACH, "no route")), "ok"])
+        self.assertEqual(download.retry(request), "ok")
+        sleep.assert_called_once_with(5)
+
+    def test_missing_extract_is_not_a_runner_failure(self):
+        request = Mock(side_effect=HTTPError("url", 404, "not found", {}, None))
+        with self.assertRaises(HTTPError):
+            download.retry(request)
+        request.assert_called_once()
 
     def test_disconnect_resumes_at_verified_offset(self):
         calls = self.run_download(Response(b"123"), Response(b"456", 206, "bytes 3-5/6"))

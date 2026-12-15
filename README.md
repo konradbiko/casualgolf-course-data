@@ -52,6 +52,11 @@ Select **Actions → Course data → Run workflow** on main and choose a mode.
 | `full` | Complete validated archive for all configured regions. |
 | `release` | Full build and public GitHub release with a SHA-256 checksum and build attestation. |
 
+If a runner cannot reach Geofabrik after a short retry, the workflow gives
+that region up to two fresh runners. Missing files, invalid checksums and
+course validation errors never trigger a runner change. Only a successful
+build produces a region artifact.
+
 For a failed region, use **Re-run failed jobs** within seven days. The same
 run can reuse successful region artifacts with the original build ID. Once
 artifacts expire, start a new run. Only compressed outputs are uploaded.

@@ -1,0 +1,77 @@
+name: Build one region
+on:
+  workflow_call:
+    inputs:
+      region:
+        required: true
+        type: string
+      slug:
+        required: true
+        type: string
+      build:
+        required: true
+        type: string
+
+permissions:
+  contents: read
+
+jobs:
+  first:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    outputs:
+      retry: ${{ steps.extract.outputs.retry }}
+    steps: &build_steps
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends osmium-tool
+          python -m pip install -r requirements.txt
+      - name: Build and check region
+        id: extract
+        env:
+          REGION: ${{ inputs.region }}
+          BUILD: ${{ inputs.build }}
+        shell: bash
+        run: |
+          status=0
+          python build.py --regions "$REGION" --build "$BUILD" --allow-empty || status=$?
+          if [[ "$status" == 75 && "$FINAL_ATTEMPT" != true ]]; then
+            echo "::warning::Cannot reach Geofabrik for $REGION. Retrying on a fresh runner."
+            echo "retry=true" >> "$GITHUB_OUTPUT"
+          else
+            exit "$status"
+          fi
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: steps.extract.outputs.retry != 'true'
+        with:
+          name: region-${{ inputs.slug }}
+          path: dist/
+          compression-level: 0
+          if-no-files-found: error
+          retention-days: 7
+          overwrite: true
+
+  retry:
+    needs: first
+    if: needs.first.outputs.retry == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    outputs:
+      retry: ${{ steps.extract.outputs.retry }}
+    steps: *build_steps
+
+  last:
+    needs: retry
+    if: needs.retry.outputs.retry == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      FINAL_ATTEMPT: "true"
+    steps: *build_steps

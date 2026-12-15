@@ -53,37 +53,15 @@ jobs:
   region:
     needs: test
     if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
-    timeout-minutes: 240
     strategy:
       fail-fast: false
       max-parallel: 4
       matrix: ${{ fromJSON(needs.test.outputs.matrix) }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
-        with:
-          python-version: "3.12"
-      - name: Install dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y --no-install-recommends osmium-tool
-          python -m pip install -r requirements.txt
-      - name: Build and check region
-        env:
-          REGION: ${{ matrix.region }}
-          BUILD: ${{ needs.test.outputs.build }}
-        run: python build.py --regions "$REGION" --build "$BUILD" --allow-empty
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: region-${{ matrix.slug }}
-          path: dist/
-          compression-level: 0
-          if-no-files-found: error
-          retention-days: 7
-          overwrite: true
+    uses: ./.github/workflows/region.yml
+    with:
+      region: ${{ matrix.region }}
+      slug: ${{ matrix.slug }}
+      build: ${{ needs.test.outputs.build }}
 
   package:
     needs: [test, region]

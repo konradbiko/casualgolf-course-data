@@ -24,7 +24,7 @@ from datetime import datetime, timezone
 
 import osmium
 
-from download import fetch
+from download import NetworkUnavailable, fetch
 
 SCHEMA = 1
 CELL_DEGREES = 0.25          # tile grid; the app computes the same cells
@@ -377,7 +377,11 @@ def main():
     for region in args.regions:
         if not all(part.replace("-", "").isalnum() for part in region.split("/")):
             parser.error("Invalid region path")
-    meta, routes = build(args)
+    try:
+        meta, routes = build(args)
+    except NetworkUnavailable as error:
+        log(f"Source unreachable: {error}")
+        sys.exit(os.EX_TEMPFAIL)  # 75 on Linux, reserved here for fresh-runner retries
     failures = check(meta, routes, args.regions, args.checks, args.allow_empty)
     if failures:
         log("Build checks failed:\n  " + "\n  ".join(failures))

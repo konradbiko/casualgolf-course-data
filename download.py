@@ -1,4 +1,5 @@
 """Resumable, checksum-verified Geofabrik extracts. Only complete files reach osmium."""
+import errno
 import hashlib
 import http.client
 import re
@@ -12,6 +13,10 @@ BASE = "https://download.geofabrik.de"
 HEADERS = {"User-Agent": "CasualGolf-data-build/2.0 (+https://github.com/konradbiko/casualgolf-course-data)"}
 
 
+class NetworkUnavailable(OSError):
+    """This runner cannot reach the source. A fresh runner may have connectivity."""
+
+
 def retry(operation):
     for delay in (5, 15, 30, 60, None):
         try:
@@ -19,6 +24,12 @@ def retry(operation):
         except (OSError, http.client.HTTPException) as error:
             if isinstance(error, urllib.error.HTTPError) and error.code < 500 and error.code not in (408, 429):
                 raise
+            reason = getattr(error, "reason", error)
+            if getattr(reason, "errno", None) in (errno.ENETUNREACH, errno.EHOSTUNREACH):
+                # One short retry covers a local routing hiccup. Avoid spending
+                # nearly two more minutes on a runner with no route to the host.
+                if delay != 5:
+                    raise NetworkUnavailable(str(error)) from error
             if delay is None:
                 raise
             print(f"{error}, retrying in {delay}s", flush=True)
