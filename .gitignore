@@ -1,0 +1,9 @@
+.venv/
+.local/
+__pycache__/
+work/
+dist/
+shards/
+*.zip
+*.sha256
+.DS_Store

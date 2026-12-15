@@ -1,0 +1,308 @@
+[
+  {
+    "id": "way/27602541",
+    "name": "Golf Resort Berlin Pankow",
+    "region": "europe/germany/berlin",
+    "minHoleRoutes": 36
+  },
+  {
+    "id": "relation/4247980",
+    "name": "滘西洲賽馬會公眾高爾夫球場 The Jockey Club Kau Sai Chau Public Golf Course",
+    "region": "asia/china/hong-kong",
+    "minHoleRoutes": 21
+  },
+  {
+    "id": "way/334648076",
+    "name": "Vall d'Ordino Golf Club",
+    "region": "europe/andorra",
+    "minHoleRoutes": 16
+  },
+  {
+    "id": "relation/2313779",
+    "name": "Golfclub Zell am See - Kaprun - Saalbach-Hinterglemm",
+    "region": "europe/austria",
+    "minHoleRoutes": 32
+  },
+  {
+    "id": "relation/7931087",
+    "name": "Campo de Golfe da Batalha",
+    "region": "europe/azores",
+    "minHoleRoutes": 0
+  },
+  {
+    "id": "relation/16499999",
+    "name": "Гольф-клуб",
+    "region": "europe/belarus",
+    "minHoleRoutes": 0
+  },
+  {
+    "id": "way/77552268",
+    "name": "Mergelhof",
+    "region": "europe/belgium",
+    "minHoleRoutes": 58
+  },
+  {
+    "id": "way/124416820",
+    "name": "Golf Klub Sarajevo",
+    "region": "europe/bosnia-herzegovina",
+    "minHoleRoutes": 0
+  },
+  {
+    "id": "way/153711317",
+    "name": "Thracian Cliffs Golf And Beach Resort",
+    "region": "europe/bulgaria",
+    "minHoleRoutes": 17
+  },
+  {
+    "id": "way/42436208",
+    "name": "Riverside Golf Zagreb, Natjecateljsko igralište",
+    "region": "europe/croatia",
+    "minHoleRoutes": 18
+  },
+  {
+    "id": "relation/3258779",
+    "name": "Joint Services Golf Club (Dhekelia)",
+    "region": "europe/cyprus",
+    "minHoleRoutes": 25
+  },
+  {
+    "id": "way/240482824",
+    "name": "Golf Sokolov",
+    "region": "europe/czech-republic",
+    "minHoleRoutes": 63
+  },
+  {
+    "id": "way/339319128",
+    "name": "Smørum Golfklub",
+    "region": "europe/denmark",
+    "minHoleRoutes": 45
+  },
+  {
+    "id": "relation/1298053",
+    "name": "Saare Golf",
+    "region": "europe/estonia",
+    "minHoleRoutes": 16
+  },
+  {
+    "id": "way/946764501",
+    "name": "Tórshavnar Golffelag",
+    "region": "europe/faroe-islands",
+    "minHoleRoutes": 9
+  },
+  {
+    "id": "relation/15261668",
+    "name": "Suur-Helsingin Golf / Lakisto",
+    "region": "europe/finland",
+    "minHoleRoutes": 35
+  },
+  {
+    "id": "relation/19214280",
+    "name": "Bourgenay Golf Club",
+    "region": "europe/france",
+    "minHoleRoutes": 48
+  },
+  {
+    "id": "relation/13917246",
+    "name": "თაბორის რეკრეაციული სივრცე და გოლფის კლუბი - თაბორი ჰილს კურსი",
+    "region": "europe/georgia",
+    "minHoleRoutes": 0
+  },
+  {
+    "id": "way/104232296",
+    "name": "The Crete Golf Club",
+    "region": "europe/greece",
+    "minHoleRoutes": 16
+  },
+  {
+    "id": "way/169081831",
+    "name": "Royal Jersey Golf Course",
+    "region": "europe/guernsey-jersey",
+    "minHoleRoutes": 2
+  },
+  {
+    "id": "way/136965304",
+    "name": "Sonnengolf Lutzmannsburg-Zsira",
+    "region": "europe/hungary",
+    "minHoleRoutes": 16
+  },
+  {
+    "id": "relation/8622214",
+    "name": "Leirdalsvöllur",
+    "region": "europe/iceland",
+    "minHoleRoutes": 24
+  },
+  {
+    "id": "relation/4856415",
+    "name": "Baltray Golf Club",
+    "region": "europe/ireland-and-northern-ireland",
+    "minHoleRoutes": 32
+  },
+  {
+    "id": "relation/21181548",
+    "name": "Castletown Golf Links",
+    "region": "europe/isle-of-man",
+    "minHoleRoutes": 16
+  },
+  {
+    "id": "relation/13211526",
+    "name": "Gardagolf Country Club",
+    "region": "europe/italy",
+    "minHoleRoutes": 24
+  },
+  {
+    "id": "way/1148694900",
+    "name": "europe/kosovo facility 1148694900",
+    "region": "europe/kosovo",
+    "minHoleRoutes": 0
+  },
+  {
+    "id": "way/1149073185",
+    "name": "Ozo Golfa Klubs",
+    "region": "europe/latvia",
+    "minHoleRoutes": 16
+  },
+  {
+    "id": "relation/15687473",
+    "name": "National Golf Resort",
+    "region": "europe/lithuania",
+    "minHoleRoutes": 6
+  },
+  {
+    "id": "relation/17673560",
+    "name": "Golf de Clervaux",
+    "region": "europe/luxembourg",
+    "minHoleRoutes": 16
+  },
+  {
+    "id": "way/23941312",
+    "name": "Royal Malta Golf Club",
+    "region": "europe/malta",
+    "minHoleRoutes": 16
+  },
+  {
+    "id": "way/1350904083",
+    "name": "Merops Park Golf Club / Merops Park Golf Academy",
+    "region": "europe/moldova",
+    "minHoleRoutes": 0
+  },
+  {
+    "id": "way/1549208250",
+    "name": "Golf klub Brskovo",
+    "region": "europe/montenegro",
+    "minHoleRoutes": 9
+  },
+  {
+    "id": "way/6320856",
+    "name": "Golf & Country Club Winterswijk",
+    "region": "europe/netherlands",
+    "minHoleRoutes": 58
+  },
+  {
+    "id": "relation/2929799",
+    "name": "Haga golfklubb",
+    "region": "europe/norway",
+    "minHoleRoutes": 32
+  },
+  {
+    "id": "way/43052343",
+    "name": "Krakow Valley Golf",
+    "region": "europe/poland",
+    "minHoleRoutes": 22
+  },
+  {
+    "id": "relation/3511048",
+    "name": "Vale do Lobo",
+    "region": "europe/portugal",
+    "minHoleRoutes": 32
+  },
+  {
+    "id": "way/241033165",
+    "name": "SunGarden Golf Course",
+    "region": "europe/romania",
+    "minHoleRoutes": 9
+  },
+  {
+    "id": "way/53833702",
+    "name": "Голф клуб Београд",
+    "region": "europe/serbia",
+    "minHoleRoutes": 9
+  },
+  {
+    "id": "relation/3253365",
+    "name": "Green Resort Hrubá Borša Senec",
+    "region": "europe/slovakia",
+    "minHoleRoutes": 24
+  },
+  {
+    "id": "relation/3250709",
+    "name": "Golf Arboretum",
+    "region": "europe/slovenia",
+    "minHoleRoutes": 16
+  },
+  {
+    "id": "relation/3308721",
+    "name": "La Cala Resort",
+    "region": "europe/spain",
+    "minHoleRoutes": 37
+  },
+  {
+    "id": "relation/6003428",
+    "name": "Vasatorps Golfklubb",
+    "region": "europe/sweden",
+    "minHoleRoutes": 51
+  },
+  {
+    "id": "way/116533426",
+    "name": "Golf Club Sempachersee",
+    "region": "europe/switzerland",
+    "minHoleRoutes": 32
+  },
+  {
+    "id": "way/169450196",
+    "name": "Carya Golf Club",
+    "region": "europe/turkey",
+    "minHoleRoutes": 16
+  },
+  {
+    "id": "way/1056544205",
+    "name": "Гольф-клуб «Козин»",
+    "region": "europe/ukraine",
+    "minHoleRoutes": 0
+  },
+  {
+    "id": "relation/14162985",
+    "name": "Ashbury Golf Course",
+    "region": "europe/united-kingdom",
+    "minHoleRoutes": 91
+  },
+  {
+    "id": "way/825978359",
+    "name": "russia/central-fed-district facility 825978359",
+    "region": "russia/central-fed-district",
+    "minHoleRoutes": 3
+  },
+  {
+    "id": "way/374529816",
+    "name": "ГольфКлуб",
+    "region": "russia/north-caucasus-fed-district",
+    "minHoleRoutes": 0
+  },
+  {
+    "id": "relation/11595095",
+    "name": "Михайловка",
+    "region": "russia/northwestern-fed-district",
+    "minHoleRoutes": 16
+  },
+  {
+    "id": "relation/5857751",
+    "name": "Гольфклуб \"Раевский\"",
+    "region": "russia/south-fed-district",
+    "minHoleRoutes": 0
+  },
+  {
+    "id": "way/95143026",
+    "name": "Ак Барс",
+    "region": "russia/volga-fed-district",
+    "minHoleRoutes": 43
+  }
+]

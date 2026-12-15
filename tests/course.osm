@@ -1,0 +1,16 @@
+<osm version="0.6">
+  <node id="1" lat="50.01" lon="7.01"/>
+  <node id="2" lat="50.01" lon="7.05"/>
+  <node id="3" lat="50.05" lon="7.05"/>
+  <node id="4" lat="50.05" lon="7.01"/>
+  <node id="5" lat="50.02" lon="7.02"/>
+  <node id="6" lat="50.04" lon="7.04"/>
+  <way id="7">
+    <nd ref="1"/><nd ref="2"/><nd ref="3"/><nd ref="4"/><nd ref="1"/>
+    <tag k="leisure" v="golf_course"/>
+  </way>
+  <way id="8">
+    <nd ref="5"/><nd ref="6"/>
+    <tag k="golf" v="hole"/>
+  </way>
+</osm>
