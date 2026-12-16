@@ -43,7 +43,10 @@ transfers tens of gigabytes. Process regions separately and limit concurrency.
 
 ## GitHub Actions
 
-Pushes to main and pull requests run the tests. Dataset builds are manual.
+Pushes to main and pull requests run the tests. Every Monday at 03:17 UTC,
+the workflow starts a full build and creates an attested public release
+when all regions and checks pass. The release tag is `data-<build>` and the
+assets are `courses.zip` and `courses.zip.sha256`.
 Select **Actions → Course data → Run workflow** on main and choose a mode.
 
 | Mode | Output |
