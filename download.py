@@ -2,6 +2,7 @@
 import errno
 import hashlib
 import http.client
+import os
 import re
 import shutil
 import time
@@ -27,8 +28,9 @@ def retry(operation):
             reason = getattr(error, "reason", error)
             if getattr(reason, "errno", None) in (errno.ENETUNREACH, errno.EHOSTUNREACH):
                 # One short retry covers a local routing hiccup. Avoid spending
-                # nearly two more minutes on a runner with no route to the host.
-                if delay != 5:
+                # nearly two more minutes on a runner with no route to the host,
+                # unless no fresh runner is left to take over.
+                if delay is None or (delay != 5 and os.environ.get("FINAL_ATTEMPT") != "true"):
                     raise NetworkUnavailable(str(error)) from error
             if delay is None:
                 raise

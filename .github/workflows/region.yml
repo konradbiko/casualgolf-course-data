@@ -67,9 +67,27 @@ jobs:
       retry: ${{ steps.extract.outputs.retry }}
     steps: *build_steps
 
-  last:
+  third:
     needs: retry
     if: needs.retry.outputs.retry == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    outputs:
+      retry: ${{ steps.extract.outputs.retry }}
+    steps: *build_steps
+
+  fourth:
+    needs: third
+    if: needs.third.outputs.retry == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    outputs:
+      retry: ${{ steps.extract.outputs.retry }}
+    steps: *build_steps
+
+  last:
+    needs: fourth
+    if: needs.fourth.outputs.retry == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 240
     env:

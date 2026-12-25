@@ -53,6 +53,14 @@ class DownloadTests(unittest.TestCase):
         self.assertEqual(download.retry(request), "ok")
         sleep.assert_called_once_with(5)
 
+    @patch.dict("os.environ", {"FINAL_ATTEMPT": "true"})
+    @patch("download.time.sleep")
+    def test_final_runner_uses_every_retry(self, sleep):
+        request = Mock(side_effect=URLError(OSError(errno.ENETUNREACH, "no route")))
+        with self.assertRaises(download.NetworkUnavailable):
+            download.retry(request)
+        self.assertEqual([call.args[0] for call in sleep.call_args_list], [5, 15, 30, 60])
+
     def test_missing_extract_is_not_a_runner_failure(self):
         request = Mock(side_effect=HTTPError("url", 404, "not found", {}, None))
         with self.assertRaises(HTTPError):
